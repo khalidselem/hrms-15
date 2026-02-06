@@ -6,8 +6,9 @@ import frappe
 from frappe import _
 from frappe.query_builder import Criterion
 from frappe.query_builder.functions import Extract
+from hrms_15.hr_15.utils import RawSQL
 
-from erpnext.accounts.utils import build_qb_match_conditions
+from frappe.desk.reportview import get_match_cond
 
 
 def execute(filters=None):
@@ -53,7 +54,7 @@ def get_employees(filters):
 		.where(employee.company == filters.get("company"))
 		.where(employee.status == "Active")
 		.where(Extract("month", employee.date_of_birth) == month)
-		.where(Criterion.all(build_qb_match_conditions("Employee")))
+		.where(RawSQL(get_match_cond("Employee") or "1=1"))
 	).run()
 
 	return employees

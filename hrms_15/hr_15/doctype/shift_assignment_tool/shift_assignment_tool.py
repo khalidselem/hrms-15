@@ -10,9 +10,9 @@ from frappe.query_builder import Case, Criterion, Interval
 from frappe.query_builder.terms import SubQuery
 from frappe.utils import get_link_to_form
 
-from erpnext.accounts.utils import build_qb_match_conditions
+from frappe.desk.reportview import get_match_cond
 
-from hrms_15.hr_15.utils import validate_bulk_tool_fields
+from hrms_15.hr_15.utils import validate_bulk_tool_fields, RawSQL
 
 
 class ShiftAssignmentTool(Document):
@@ -68,7 +68,9 @@ class ShiftAssignmentTool(Document):
 		elif self.status == "Active":
 			query = query.where(Employee.employee.notin(SubQuery(self.get_query_for_employees_with_shifts())))
 
-		query = query.where(Criterion.all(build_qb_match_conditions("Employee")))
+		match_cond = get_match_cond("Employee")
+		if match_cond:
+			query = query.where(RawSQL(match_cond))
 
 		return query.run(as_dict=True)
 
@@ -101,7 +103,7 @@ class ShiftAssignmentTool(Document):
 		if self.to_date:
 			query = query.where(ShiftRequest.from_date <= self.to_date)
 
-		query = query.where(Criterion.all(build_qb_match_conditions("Employee")))
+		query = query.where(Criterion.all(get_match_cond("Employee")))
 
 		data = query.run(as_dict=True)
 		for d in data:

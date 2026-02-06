@@ -5,6 +5,16 @@ import datetime
 
 import frappe
 from frappe import _, qb
+from pypika.terms import Term
+
+class RawSQL(Term):
+    def __init__(self, sql):
+        self.sql = sql
+        self.alias = None
+
+    def get_sql(self, **kwargs):
+        return self.sql
+
 from frappe.model.document import Document
 from frappe.query_builder import Criterion
 from frappe.query_builder.custom import ConstantColumn
