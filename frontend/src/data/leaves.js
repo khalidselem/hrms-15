@@ -21,13 +21,13 @@ export const getLeaveDates = (leave) => {
 }
 
 export const myLeaves = createResource({
-	url: "hrms.api.get_leave_applications",
+	url: "hrms_15.api.get_leave_applications",
 	params: {
 		employee: employeeResource.data.name,
 		limit: 10,
 	},
 	auto: true,
-	cache: "hrms:my_leaves",
+	cache: "hrms_15:my_leaves",
 	transform(data) {
 		return transformLeaveData(data)
 	},
@@ -37,7 +37,7 @@ export const myLeaves = createResource({
 })
 
 export const teamLeaves = createResource({
-	url: "hrms.api.get_leave_applications",
+	url: "hrms_15.api.get_leave_applications",
 	params: {
 		employee: employeeResource.data.name,
 		approver_id: employeeResource.data.user_id,
@@ -45,19 +45,19 @@ export const teamLeaves = createResource({
 		limit: 10,
 	},
 	auto: true,
-	cache: "hrms:team_leaves",
+	cache: "hrms_15:team_leaves",
 	transform(data) {
 		return transformLeaveData(data)
 	},
 })
 
 export const leaveBalance = createResource({
-	url: "hrms.api.get_leave_balance_map",
+	url: "hrms_15.api.get_leave_balance_map",
 	params: {
 		employee: employeeResource.data.name,
 	},
 	auto: true,
-	cache: "hrms:leave_balance",
+	cache: "hrms_15:leave_balance",
 	transform: (data) => {
 		// Calculate balance percentage for each leave type
 		return Object.fromEntries(

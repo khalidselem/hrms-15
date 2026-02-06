@@ -9,12 +9,12 @@ const transformAdvanceData = (data) => {
 }
 
 export const advanceBalance = createResource({
-	url: "hrms.api.get_employee_advance_balance",
+	url: "hrms_15.api.get_employee_advance_balance",
 	params: {
 		employee: employeeResource.data.name,
 	},
 	auto: true,
-	cache: "hrms:employee_advance_balance",
+	cache: "hrms_15:employee_advance_balance",
 	transform(data) {
 		return transformAdvanceData(data)
 	},

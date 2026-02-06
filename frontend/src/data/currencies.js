@@ -1,12 +1,12 @@
 import { createResource } from "frappe-ui"
 
 const companyCurrency = createResource({
-	url: "hrms.api.get_company_currencies",
+	url: "hrms_15.api.get_company_currencies",
 	auto: true,
 })
 
 const currencySymbols = createResource({
-	url: "hrms.api.get_currency_symbols",
+	url: "hrms_15.api.get_currency_symbols",
 	auto: true,
 })
 

@@ -73,9 +73,9 @@ const employee = inject("$employee")
 const dayjs = inject("$dayjs")
 
 const shifts = createResource({
-	url: "hrms.api.get_shifts",
+	url: "hrms_15.api.get_shifts",
 	auto: true,
-	cache: "hrms:shifts",
+	cache: "hrms_15:shifts",
 	makeParams() {
 		return {
 			employee: employee.data?.name,

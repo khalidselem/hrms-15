@@ -94,7 +94,7 @@ const latitude = ref(0)
 const longitude = ref(0)
 const locationStatus = ref("")
 const settings = createResource({
-	url: "hrms.api.get_hr_settings",
+	url: "hrms_15.api.get_hr_settings",
 	auto: true,
 })
 

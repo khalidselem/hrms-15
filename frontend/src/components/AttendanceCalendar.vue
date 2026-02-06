@@ -120,9 +120,9 @@ const DAYS = [
 
 //resources
 const calendarEvents = createResource({
-	url: "hrms.api.get_attendance_calendar_events",
+	url: "hrms_15.api.get_attendance_calendar_events",
 	auto: true,
-	cache: "hrms:attendance_calendar_events",
+	cache: "hrms_15:attendance_calendar_events",
 	makeParams() {
 		return {
 			employee: employee.data.name,

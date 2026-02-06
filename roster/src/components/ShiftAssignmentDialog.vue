@@ -391,7 +391,7 @@ const getShiftAssignment = (name: string) =>
 	});
 
 const employee = createResource({
-	url: "hrms.api.roster.get_values",
+	url: "hrms_15.api.roster.get_values",
 	makeParams() {
 		const employee = (form.employee as { value: string }).value;
 		return {
@@ -411,7 +411,7 @@ const employee = createResource({
 });
 
 const shiftSchedule = createResource({
-	url: "hrms.api.roster.get_schedule_from_assignment",
+	url: "hrms_15.api.roster.get_schedule_from_assignment",
 	makeParams() {
 		return { shift_schedule_assignment: form.shift_schedule_assignment };
 	},
@@ -449,7 +449,7 @@ const shiftAssignments = createListResource({
 });
 
 const insertShift = createResource({
-	url: "hrms.api.roster.insert_shift",
+	url: "hrms_15.api.roster.insert_shift",
 	makeParams() {
 		return {
 			employee: (form.employee as { value: string }).value,
@@ -471,7 +471,7 @@ const insertShift = createResource({
 });
 
 const deleteCurrentShift = createResource({
-	url: "hrms.api.roster.break_shift",
+	url: "hrms_15.api.roster.break_shift",
 	makeParams() {
 		return {
 			assignment: props.shiftAssignmentName,
@@ -488,7 +488,7 @@ const deleteCurrentShift = createResource({
 });
 
 const createShiftAssignmentSchedule = createResource({
-	url: "hrms.api.roster.create_shift_schedule_assignment",
+	url: "hrms_15.api.roster.create_shift_schedule_assignment",
 	makeParams() {
 		return {
 			employee: (form.employee as { value: string }).value,
@@ -514,7 +514,7 @@ const createShiftAssignmentSchedule = createResource({
 });
 
 const deleteShiftScheduleAssignment = createResource({
-	url: "hrms.api.roster.delete_shift_schedule_assignment",
+	url: "hrms_15.api.roster.delete_shift_schedule_assignment",
 	makeParams() {
 		return { shift_schedule_assignment: form.shift_schedule_assignment };
 	},
