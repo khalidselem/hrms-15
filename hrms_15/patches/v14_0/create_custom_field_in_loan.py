@@ -1,6 +1,6 @@
 from frappe.custom.doctype.custom_field.custom_field import create_custom_field
 
-from hrms_15.payroll.doctype.salary_slip.salary_slip_loan_utils import if_lending_app_installed
+from hrms_15.payroll_15.doctype.salary_slip.salary_slip_loan_utils import if_lending_app_installed
 
 
 @if_lending_app_installed

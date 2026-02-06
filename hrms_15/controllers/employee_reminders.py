@@ -7,7 +7,7 @@ from frappe.utils import add_days, add_months, comma_sep, getdate, today
 
 from erpnext.setup.doctype.employee.employee import get_all_employee_emails, get_employee_email
 
-from hrms_15.hr.utils import get_holidays_for_employee
+from hrms_15.hr_15.utils import get_holidays_for_employee
 
 
 # -----------------

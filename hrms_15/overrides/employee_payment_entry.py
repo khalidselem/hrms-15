@@ -13,7 +13,7 @@ from erpnext.accounts.doctype.payment_entry.payment_entry import (
 from erpnext.accounts.utils import get_account_currency
 from erpnext.setup.utils import get_exchange_rate
 
-from hrms_15.hr.doctype.expense_claim.expense_claim import get_outstanding_amount_for_claim
+from hrms_15.hr_15.doctype.expense_claim.expense_claim import get_outstanding_amount_for_claim
 
 
 class EmployeePaymentEntry(PaymentEntry):

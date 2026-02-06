@@ -373,7 +373,7 @@ def get_leave_balance_map(employee: str) -> dict[str, dict[str, float]]:
 	        'Earned Leave': {'allocated_leaves': 3.0, 'balance_leaves': 3.0},
 	}
 	"""
-	from hrms_15.hr.doctype.leave_application.leave_application import get_leave_details
+	from hrms_15.hr_15.doctype.leave_application.leave_application import get_leave_details
 
 	date = getdate()
 	leave_map = {}
@@ -471,7 +471,7 @@ def get_department_approvers(department: str, parentfield: str) -> list[str]:
 
 @frappe.whitelist()
 def get_leave_types(employee: str, date: str) -> list:
-	from hrms_15.hr.doctype.leave_application.leave_application import get_leave_details
+	from hrms_15.hr_15.doctype.leave_application.leave_application import get_leave_details
 
 	date = date or getdate()
 

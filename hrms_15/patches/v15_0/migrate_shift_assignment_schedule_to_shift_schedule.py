@@ -1,6 +1,6 @@
 import frappe
 
-from hrms_15.hr.doctype.shift_schedule.shift_schedule import get_or_insert_shift_schedule
+from hrms_15.hr_15.doctype.shift_schedule.shift_schedule import get_or_insert_shift_schedule
 
 
 def execute():

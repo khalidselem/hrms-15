@@ -4,8 +4,8 @@ import frappe
 from frappe import _
 from frappe.utils import add_days, date_diff, flt, get_link_to_form, month_diff
 
-from hrms_15.hr.utils import get_salary_assignments
-from hrms_15.payroll.doctype.salary_structure.salary_structure import make_salary_slip
+from hrms_15.hr_15.utils import get_salary_assignments
+from hrms_15.payroll_15.doctype.salary_structure.salary_structure import make_salary_slip
 
 
 def calculate_annual_eligible_hra_exemption(doc):

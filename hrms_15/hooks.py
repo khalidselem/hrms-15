@@ -13,7 +13,7 @@ add_to_apps_screen = [
 		"logo": "/assets/hrms/images/frappe-hr-logo.svg",
 		"title": "Frappe HR",
 		"route": "/app/hr",
-		"has_permission": "hrms_15.hr.utils.check_app_permission",
+		"has_permission": "hrms_15.hr_15.utils.check_app_permission",
 	}
 ]
 
@@ -176,31 +176,31 @@ doc_events = {
 		"on_update": "hrms_15.utils.holiday_list.invalidate_cache",
 		"on_trash": "hrms_15.utils.holiday_list.invalidate_cache",
 	},
-	"Timesheet": {"validate": "hrms_15.hr.utils.validate_active_employee"},
+	"Timesheet": {"validate": "hrms_15.hr_15.utils.validate_active_employee"},
 	"Payment Entry": {
-		"on_submit": "hrms_15.hr.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
-		"on_cancel": "hrms_15.hr.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
-		"on_update_after_submit": "hrms_15.hr.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
+		"on_submit": "hrms_15.hr_15.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
+		"on_cancel": "hrms_15.hr_15.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
+		"on_update_after_submit": "hrms_15.hr_15.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
 	},
 	"Unreconcile Payment": {
-		"on_submit": "hrms_15.hr.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
+		"on_submit": "hrms_15.hr_15.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
 	},
 	"Journal Entry": {
-		"validate": "hrms_15.hr.doctype.expense_claim.expense_claim.validate_expense_claim_in_jv",
+		"validate": "hrms_15.hr_15.doctype.expense_claim.expense_claim.validate_expense_claim_in_jv",
 		"on_submit": [
-			"hrms_15.hr.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
-			"hrms_15.hr.doctype.full_and_final_statement.full_and_final_statement.update_full_and_final_statement_status",
-			"hrms_15.payroll.doctype.salary_withholding.salary_withholding.update_salary_withholding_payment_status",
+			"hrms_15.hr_15.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
+			"hrms_15.hr_15.doctype.full_and_final_statement.full_and_final_statement.update_full_and_final_statement_status",
+			"hrms_15.payroll_15.doctype.salary_withholding.salary_withholding.update_salary_withholding_payment_status",
 		],
-		"on_update_after_submit": "hrms_15.hr.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
+		"on_update_after_submit": "hrms_15.hr_15.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
 		"on_cancel": [
-			"hrms_15.hr.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
-			"hrms_15.payroll.doctype.salary_slip.salary_slip.unlink_ref_doc_from_salary_slip",
-			"hrms_15.hr.doctype.full_and_final_statement.full_and_final_statement.update_full_and_final_statement_status",
-			"hrms_15.payroll.doctype.salary_withholding.salary_withholding.update_salary_withholding_payment_status",
+			"hrms_15.hr_15.doctype.expense_claim.expense_claim.update_payment_for_expense_claim",
+			"hrms_15.payroll_15.doctype.salary_slip.salary_slip.unlink_ref_doc_from_salary_slip",
+			"hrms_15.hr_15.doctype.full_and_final_statement.full_and_final_statement.update_full_and_final_statement_status",
+			"hrms_15.payroll_15.doctype.salary_withholding.salary_withholding.update_salary_withholding_payment_status",
 		],
 	},
-	"Loan": {"validate": "hrms_15.hr.utils.validate_loan_repay_from_salary"},
+	"Loan": {"validate": "hrms_15.hr_15.utils.validate_loan_repay_from_salary"},
 	"Employee": {
 		"validate": "hrms_15.overrides.employee_master.validate_onboarding_process",
 		"on_update": [
@@ -220,27 +220,27 @@ doc_events = {
 
 scheduler_events = {
 	"all": [
-		"hrms_15.hr.doctype.interview.interview.send_interview_reminder",
+		"hrms_15.hr_15.doctype.interview.interview.send_interview_reminder",
 	],
 	"hourly": [
-		"hrms_15.hr.doctype.daily_work_summary_group.daily_work_summary_group.trigger_emails",
+		"hrms_15.hr_15.doctype.daily_work_summary_group.daily_work_summary_group.trigger_emails",
 	],
 	"hourly_long": [
-		"hrms_15.hr.doctype.shift_type.shift_type.update_last_sync_of_checkin",
-		"hrms_15.hr.doctype.shift_type.shift_type.process_auto_attendance_for_all_shifts",
-		"hrms_15.hr.doctype.shift_schedule_assignment.shift_schedule_assignment.process_auto_shift_creation",
+		"hrms_15.hr_15.doctype.shift_type.shift_type.update_last_sync_of_checkin",
+		"hrms_15.hr_15.doctype.shift_type.shift_type.process_auto_attendance_for_all_shifts",
+		"hrms_15.hr_15.doctype.shift_schedule_assignment.shift_schedule_assignment.process_auto_shift_creation",
 	],
 	"daily": [
 		"hrms_15.controllers.employee_reminders.send_birthday_reminders",
 		"hrms_15.controllers.employee_reminders.send_work_anniversary_reminders",
-		"hrms_15.hr.doctype.daily_work_summary_group.daily_work_summary_group.send_summary",
-		"hrms_15.hr.doctype.interview.interview.send_daily_feedback_reminder",
-		"hrms_15.hr.doctype.job_opening.job_opening.close_expired_job_openings",
+		"hrms_15.hr_15.doctype.daily_work_summary_group.daily_work_summary_group.send_summary",
+		"hrms_15.hr_15.doctype.interview.interview.send_daily_feedback_reminder",
+		"hrms_15.hr_15.doctype.job_opening.job_opening.close_expired_job_openings",
 	],
 	"daily_long": [
-		"hrms_15.hr.doctype.leave_ledger_entry.leave_ledger_entry.process_expired_allocation",
-		"hrms_15.hr.utils.generate_leave_encashment",
-		"hrms_15.hr.utils.allocate_earned_leaves",
+		"hrms_15.hr_15.doctype.leave_ledger_entry.leave_ledger_entry.process_expired_allocation",
+		"hrms_15.hr_15.utils.generate_leave_encashment",
+		"hrms_15.hr_15.utils.allocate_earned_leaves",
 	],
 	"weekly": ["hrms_15.controllers.employee_reminders.send_reminders_in_advance_weekly"],
 	"monthly": ["hrms_15.controllers.employee_reminders.send_reminders_in_advance_monthly"],
@@ -271,13 +271,13 @@ before_tests = "hrms_15.tests.test_utils.before_tests"
 # -----------------------------
 
 # get matching queries for Bank Reconciliation
-get_matching_queries = "hrms_15.hr.utils.get_matching_queries"
+get_matching_queries = "hrms_15.hr_15.utils.get_matching_queries"
 
 regional_overrides = {
 	"India": {
-		"hrms_15.hr.utils.calculate_annual_eligible_hra_exemption": "hrms_15.regional.india.utils.calculate_annual_eligible_hra_exemption",
-		"hrms_15.hr.utils.calculate_hra_exemption_for_period": "hrms_15.regional.india.utils.calculate_hra_exemption_for_period",
-		"hrms_15.hr.utils.calculate_tax_with_marginal_relief": "hrms_15.regional.india.utils.calculate_tax_with_marginal_relief",
+		"hrms_15.hr_15.utils.calculate_annual_eligible_hra_exemption": "hrms_15.regional.india.utils.calculate_annual_eligible_hra_exemption",
+		"hrms_15.hr_15.utils.calculate_hra_exemption_for_period": "hrms_15.regional.india.utils.calculate_hra_exemption_for_period",
+		"hrms_15.hr_15.utils.calculate_tax_with_marginal_relief": "hrms_15.regional.india.utils.calculate_tax_with_marginal_relief",
 	},
 }
 

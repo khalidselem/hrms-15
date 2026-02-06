@@ -10,8 +10,8 @@ from frappe.utils import add_months, getdate
 from erpnext.setup.doctype.employee.test_employee import make_employee
 
 from hrms_15.controllers.employee_reminders import send_holidays_reminder_in_advance
-from hrms_15.hr.doctype.hr_settings.hr_settings import set_proceed_with_frequency_change
-from hrms_15.hr.utils import get_holidays_for_employee
+from hrms_15.hr_15.doctype.hr_settings.hr_settings import set_proceed_with_frequency_change
+from hrms_15.hr_15.utils import get_holidays_for_employee
 
 
 class TestEmployeeReminders(FrappeTestCase):

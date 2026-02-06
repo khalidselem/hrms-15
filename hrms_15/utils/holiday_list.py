@@ -22,6 +22,6 @@ def get_holiday_dates_between(
 
 
 def invalidate_cache(doc, method=None):
-	from hrms_15.payroll.doctype.salary_slip.salary_slip import HOLIDAYS_BETWEEN_DATES
+	from hrms_15.payroll_15.doctype.salary_slip.salary_slip import HOLIDAYS_BETWEEN_DATES
 
 	frappe.cache().delete_value(HOLIDAYS_BETWEEN_DATES)
