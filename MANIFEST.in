@@ -1,0 +1,18 @@
+include MANIFEST.in
+include requirements.txt
+include *.json
+include *.md
+include *.py
+include *.txt
+recursive-include hrms_15 *.css
+recursive-include hrms_15 *.csv
+recursive-include hrms_15 *.html
+recursive-include hrms_15 *.ico
+recursive-include hrms_15 *.js
+recursive-include hrms_15 *.json
+recursive-include hrms_15 *.md
+recursive-include hrms_15 *.png
+recursive-include hrms_15 *.py
+recursive-include hrms_15 *.svg
+recursive-include hrms_15 *.txt
+recursive-exclude hrms_15 *.pyc
